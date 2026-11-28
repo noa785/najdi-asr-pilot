@@ -1,0 +1,10 @@
+﻿system,category,WER %,WER 95% CI,CER %,EN kept %,reference words
+humain,MSA,1.3,0.0 to 3.0,0.7,,309
+humain,Najdi dialect,4.3,1.7 to 7.4,1.8,,256
+humain,Arabic-English,7.4,3.6 to 11.8,6.1,90.7,256
+whisper,MSA,6.1,3.3 to 9.3,1.5,,309
+whisper,Najdi dialect,22.7,16.3 to 29.5,10.5,,256
+whisper,Arabic-English,53.1,44.5 to 62.3,49.2,14.7,256
+whisper minus humain,MSA,4.8,2.0 to 8.0,,,
+whisper minus humain,Najdi dialect,18.3,11.4 to 25.7,,,
+whisper minus humain,Arabic-English,45.8,37.3 to 54.9,,,
