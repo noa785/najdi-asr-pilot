@@ -1,13 +1,14 @@
 # Najdi Arabic Speech Recognition: HUMAIN Voice vs Whisper
 
-> **Pilot study (Phase 1).** This is a preliminary evaluation on a small, controlled set of read speech.
-> It shows the direction and rough size of the gap between two systems; it is **not** a ranking of
-> speech recognition systems for Saudi Arabic in general. Phase 2 will extend it to more speakers,
-> more dialects and spontaneous speech.
+> **Pilot study (Phase 1).** A controlled, single-speaker design built to validate the method, the metrics
+> and the scoring pipeline before scaling up. Holding the speaker constant means every difference measured
+> here comes from the systems, not from variation between voices. The study shows the direction and size of
+> the gap between two systems; it is **not** a general ranking of speech recognition for Saudi Arabic.
+> Phase 2 extends the same pipeline to multiple speakers across five Saudi regions and spontaneous speech.
 
 ## Summary
 
-On 150 read sentences in the Najdi dialect, HUMAIN Voice transcribed Modern Standard Arabic (MSA),
+In a controlled single-speaker pilot of 150 read sentences in the Najdi dialect, HUMAIN Voice transcribed Modern Standard Arabic (MSA),
 Najdi dialect and Arabic-English code-switching with a lower word error rate (WER) than OpenAI Whisper
 in every category, and the gap widened as the speech moved away from MSA.
 
@@ -36,8 +37,8 @@ large-v3 scored 52.9% WER on Emirati and produced no code-switched words at all,
 instead (Talafha et al., 2024). For Saudi speech, SDAIA's SADA corpus (667 hours of broadcast speech) is the
 reference set; a 2025 study reports 40.9% WER on its clean test split even after fine-tuning (Gerazov et al., 2025).
 
-No independent, sentence-level comparison of HUMAIN Voice against a general model on Saudi speech has been
-published. This pilot provides one on controlled read speech, separating three registers that broadcast data
+At the time of writing (November 2026) we found no published independent, sentence-level comparison of HUMAIN
+Voice against a general model on Saudi speech. This pilot provides one on controlled read speech, separating three registers that broadcast data
 mixes together, with every reference, output and score released.
 
 ## Method
@@ -46,7 +47,7 @@ mixes together, with every reference, output and score released.
 |---|---|
 | Sentences | 50 MSA, 50 Najdi dialect, 50 Arabic-English code-switched; everyday topics, written for this study |
 | Size | 821 reference words: MSA 309, dialect 256, code-switching 256 |
-| Speech | Read speech by the author (Najdi speaker), phone recording, one continuous take per category |
+| Design | Controlled single-speaker pilot: read speech by the author, a native Najdi speaker, so that differences between systems are not confounded by speaker variation; phone recording, one continuous take per category |
 | Clips | Split at pauses into 16 kHz mono clips; 2 abandoned starts left out, 1 run-on pair and 1 split sentence mapped by hand (`data/take_map.csv`) |
 | HUMAIN Voice | Fast Transcription API, model Bayan ArEn, language ArEn, official `humain-voice` Python SDK, 28 Nov 2026 |
 | Whisper | large-v3-turbo, run locally, language Arabic, temperature 0; rerun on code-switched clips with automatic language detection |
@@ -88,7 +89,7 @@ word in seven; a reader acting on the transcript receives a different fact.
 
 ## Limitations (why this is a pilot)
 
-- **One speaker, one dialect.** Results cannot separate the Najdi dialect from one speaker's voice; other Saudi dialects are untested.
+- **Single speaker by design.** Holding the speaker constant isolates the systems, but the results cannot yet separate the Najdi dialect from one voice; other Saudi dialects are untested until Phase 2.
 - **Unequal comparison by design.** A speech model built for Arabic-English vs a general multilingual model in its lighter turbo form on a laptop CPU.
 - **Different sentences per category.** Part of the gap between categories may come from sentence content; the gap between systems within a category is unaffected.
 - **Read, not spontaneous, speech.** Error rates here are likely lower bounds.
