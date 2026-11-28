@@ -18,6 +18,8 @@ in every category, and the gap widened as the speech moved away from MSA.
 | Najdi dialect | 4.3 (1.7 to 7.4) | 22.7 (16.3 to 29.5) | 18.3 (11.4 to 25.7) |
 | Arabic-English code-switching | 7.4 (3.6 to 11.8) | 53.1 (44.5 to 62.3) | 45.8 (37.3 to 54.9) |
 
+![Word error rate by category, HUMAIN Voice vs Whisper](figures/wer_by_category.png)
+
 - HUMAIN wrote **90.7%** of English words in Latin letters; Whisper wrote **14.7%** and transliterated the
   rest into Arabic script (file → الفايل).
 - The gap did not close when Whisper's language detection was left automatic (53.1% WER, 17.3% English kept).
